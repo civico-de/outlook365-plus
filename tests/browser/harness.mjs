@@ -12,7 +12,8 @@ const LIB = path.join(import.meta.dirname, "..", "e2e", "lib.sh");
 const FABRIC = path.dirname(
   createRequire(import.meta.url).resolve("office-ui-fabric-js/package.json"),
 );
-export const BASE_URL = new URL(process.env.CIVICRM_BASE_URL || "http://outlook365.localhost").origin;
+export const BASE_URL = new URL(process.env.CIVICRM_BASE_URL || "http://outlook365.localhost")
+  .origin;
 
 // civikitchen's playwright job names its stack's compose file in CK_COMPOSE_FILE.
 const ENV = process.env.CK_COMPOSE_FILE

@@ -13,6 +13,10 @@
 # called "docker" and share volumes across checkouts.
 name: outlook365
 
+# maildev, phpMyAdmin and the browser; civikitchen keeps their versions.
+include:
+  - docker-compose.sidecars.yml
+
 services:
   app:
     image: ${CIVIKITCHEN_IMAGE:-ghcr.io/civico-de/civikitchen:v1}
