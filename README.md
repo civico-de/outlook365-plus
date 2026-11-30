@@ -94,7 +94,7 @@ operations guide on report mode in <https://github.com/civico-de/keyring>.
 ## Development
 
 ```bash
-cd .docker && docker compose up -d      # CiviCRM on http://localhost:8200 (admin/admin)
+cd .docker && docker compose up -d      # CiviCRM on http://outlook365.localhost (admin/admin)
 
 bash tests/e2e/run.sh                   # from the host, against that stack
 
@@ -114,7 +114,7 @@ non-superuser through `tests/e2e/lib.sh` and checks every request (token only in
 `X-Civi-Auth`, no site key), the pane's output and the rows written. Fabric comes
 from the `office-ui-fabric-js` package at the version the pages load; any other
 request to an external host fails the test. `CIVICRM_BASE_URL` (default
-`http://localhost:8200`) and `CK_COMPOSE_FILE` point it at another stack.
+`http://outlook365.localhost`) and `CK_COMPOSE_FILE` point it at another stack.
 
 The compose project is named `outlook365` and mounts this checkout and the
 sibling `keyring` checkout.
