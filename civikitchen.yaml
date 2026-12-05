@@ -77,7 +77,7 @@ policy:
 
   extension_sources:
     - key: keyring
-      version: '0.1.0-alpha.3'
-      url: https://github.com/civico-de/keyring/releases/download/v0.1.0-alpha.3/keyring-0.1.0-alpha.3.zip
-      sha256: 6f4b8b14bde79e8de99f50c5315b90fd976e0f79b3de2df6c8c91d248b82220b
+      version: '0.1.0'
+      url: https://github.com/civico-de/keyring/releases/download/v0.1.0/keyring-0.1.0.zip
+      sha256: 17c588fff7e7bf9defd372875403dcadac59dc5dedd978822a985f91963f20e5
       reason: not on the public extension registry
