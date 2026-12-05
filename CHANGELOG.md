@@ -5,6 +5,18 @@ release of this fork.
 
 ## [Unreleased]
 
+## [4.1.0] - 2026-12-06
+
+### Added
+
+- Ships a managed **Outlook 365** permission profile in Keyring with the seven permissions the
+  add-in requires (`access CiviCRM`, `access AJAX API`, `view all contacts`, `edit all contacts`,
+  `add contacts`, `view all activities`, `edit groups`).
+
+### Changed
+
+- Requires Keyring `0.1.0` or newer.
+
 ## [4.0.0] - 2026-11-24
 
 ### Changed
@@ -176,7 +188,8 @@ release of this fork.
   recipients as targets.
 - Two data processors that back the add-in's contact and group lists.
 
-[Unreleased]: https://github.com/civico-de/outlook365-plus/compare/v4.0.0...HEAD
+[Unreleased]: https://github.com/civico-de/outlook365-plus/compare/v4.1.0...HEAD
+[4.1.0]: https://github.com/civico-de/outlook365-plus/compare/v4.0.0...v4.1.0
 [4.0.0]: https://github.com/civico-de/outlook365-plus/compare/v3.1.2...v4.0.0
 [3.1.2]: https://github.com/civico-de/outlook365-plus/compare/v3.1.1...v3.1.2
 [3.1.1]: https://github.com/civico-de/outlook365-plus/compare/v3.1.0...v3.1.1
