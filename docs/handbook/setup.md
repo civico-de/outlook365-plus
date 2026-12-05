@@ -16,9 +16,9 @@ order: 10
 
 ## A token for each user
 
-Create a permission profile under **Administer → Keyring → Permission profiles** with the permissions listed under [Token scope](reference.md#token-scope), or assign those permissions individually when issuing a token as an administrator.
+Enabling this extension creates the **Outlook 365** permission profile in Keyring with the permissions listed under [Token scope](reference.md#token-scope). You can review or adjust it under **Administer → Keyring → Permission profiles**.
 
-Every person who uses the add-in needs their own keyring token. In Standalone, users issue their own under **My Account → API tokens**, and administrators can manage another user's tokens from **User Accounts** (row menu **☰ ▾ → API tokens**). On a CMS site, tokens are issued on the contact's **API tokens** tab. The token is shown once, when it is issued; a lost token is replaced, never recovered. Hand it over on a channel that does not keep it.
+Every person who uses the add-in needs their own keyring token issued with that profile. In Standalone, users issue their own under **My Account → API tokens**, and administrators can manage another user's tokens from **User Accounts** (row menu **☰ ▾ → API tokens**). On a CMS site, tokens are issued on the contact's **API tokens** tab. The token is shown once, when it is issued; a lost token is replaced, never recovered. Hand it over on a channel that does not keep it.
 
 The contact also needs the permission **authenticate with api key** through their role, on top of the token's own scope, because the add-in sends no site key.
 

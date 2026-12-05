@@ -32,7 +32,7 @@
     <format>25.10.2</format>
   </civix>
   <requires>
-    <ext>keyring</ext>
+    <ext version="0.1.0">keyring</ext>
   </requires>
   <classloader>
     <psr4 prefix="Civi\" path="Civi"/>
@@ -40,6 +40,7 @@
   </classloader>
   <mixins>
     <mixin>menu-xml@1.0.0</mixin>
+    <mixin>mgd-php@1.0.0</mixin>
     <mixin>scan-classes@1.0.0</mixin>
     <mixin>smarty@1.0.3</mixin>
   </mixins>

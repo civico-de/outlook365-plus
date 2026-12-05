@@ -42,4 +42,18 @@ done
 check "info.xml does not require dataprocessor" \
   "$(grep -q '<ext>dataprocessor</ext>' "$(dirname "$0")/../../info.xml" && echo 1 || echo 0)"
 
+cv api4 KeyringProfile.get '{"where":[["name","=","Outlook 365"]],"select":["id","name","permissions"],"checkPermissions":false}' \
+  > "$OUT_DIR/profile.json"
+check "Keyring profile 'Outlook 365' is shipped with the required permissions" \
+  "$(python3 -c "
+import json, sys
+rows = json.load(open('$OUT_DIR/profile.json'))
+expected = {
+  'access CiviCRM', 'access AJAX API', 'view all contacts',
+  'edit all contacts', 'add contacts', 'view all activities', 'edit groups',
+}
+sys.exit(0 if len(rows) == 1 and set(rows[0].get('permissions') or []) == expected else 1)
+" && echo 0 || echo 1)" \
+  "$(cat "$OUT_DIR/profile.json")"
+
 finish

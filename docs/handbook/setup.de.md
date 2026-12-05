@@ -16,9 +16,9 @@ order: 10
 
 ## Ein Token für jeden Benutzer
 
-Legen Sie unter **Administer → Keyring → Permission profiles** ein Berechtigungsprofil mit den Berechtigungen unter [Token-Scope](reference.md#token-scope) an, oder wählen Sie diese als Administrator beim Ausstellen einzeln aus.
+Beim Aktivieren dieser Extension legt sie in Keyring das Berechtigungsprofil **Outlook 365** mit den Berechtigungen unter [Token-Scope](reference.md#token-scope) an. Unter **Administer → Keyring → Permission profiles** lässt es sich prüfen oder anpassen.
 
-Jede Person, die das Add-in nutzt, braucht ein eigenes keyring-Token. In Standalone stellen Benutzer eigene Tokens unter **My Account → API tokens** aus; Administratoren verwalten die Tokens anderer Benutzer über **User Accounts** (Zeilenmenü **☰ ▾ → API tokens**). Bei einer CMS-Integration werden Tokens im Reiter **API tokens** des Kontakts ausgestellt. Das Token wird einmal angezeigt, beim Ausstellen; ein verlorenes Token wird ersetzt, nie wiederhergestellt. Übergeben Sie es auf einem Weg, der es nicht aufbewahrt.
+Jede Person, die das Add-in nutzt, braucht ein eigenes keyring-Token mit diesem Profil. In Standalone stellen Benutzer eigene Tokens unter **My Account → API tokens** aus; Administratoren verwalten die Tokens anderer Benutzer über **User Accounts** (Zeilenmenü **☰ ▾ → API tokens**). Bei einer CMS-Integration werden Tokens im Reiter **API tokens** des Kontakts ausgestellt. Das Token wird einmal angezeigt, beim Ausstellen; ein verlorenes Token wird ersetzt, nie wiederhergestellt. Übergeben Sie es auf einem Weg, der es nicht aufbewahrt.
 
 Zusätzlich braucht der Kontakt über seine Rolle die Berechtigung **authenticate with api key**, weil das Add-in keinen Site-Key sendet.
 
