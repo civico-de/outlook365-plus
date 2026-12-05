@@ -27,10 +27,10 @@ addin_api4() { # addin_api4 <label> <entity> <action> <params> [extra curl lines
 # Prints "<id> <plaintext>".
 mint_token() {
   local contact="$1"; shift
-  local scope
-  scope="$(printf '%s\n' "$@" | python3 -c 'import json,sys; print(json.dumps([l.rstrip("\n") for l in sys.stdin if l.strip()]))')"
+  local permissions
+  permissions="$(python3 -c 'import json, sys; print(json.dumps(sys.argv[1:]))' "$@")" || return 1
   cv api4 KeyringToken.create \
-    "{\"contactId\":$contact,\"label\":\"outlook365-e2e\",\"scope\":$scope,\"mode\":\"enforce\",\"checkPermissions\":false}" \
+    "{\"contactId\":$contact,\"label\":\"outlook365-e2e\",\"permissions\":$permissions,\"mode\":\"enforce\",\"checkPermissions\":false}" \
     | python3 -c 'import json,sys; row = json.load(sys.stdin)[0]; print(row["id"], row["token"])'
 }
 
