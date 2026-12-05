@@ -5,7 +5,7 @@ release of this fork.
 
 ## [Unreleased]
 
-## [4.1.0] - 2026-12-06
+## [4.1.0] - 2026-12-05
 
 ### Added
 

@@ -15,7 +15,7 @@
     <url desc="Upstream">https://lab.civicrm.org/extensions/outlook365</url>
     <url desc="Licensing">http://www.gnu.org/licenses/agpl-3.0.html</url>
   </urls>
-  <releaseDate>2026-12-06</releaseDate>
+  <releaseDate>2026-12-05</releaseDate>
   <version>4.1.0</version>
   <develStage>alpha</develStage>
   <compatibility>
