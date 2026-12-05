@@ -16,9 +16,11 @@ order: 10
 
 ## Ein Token für jeden Benutzer
 
-Jede Person, die das Add-in nutzt, braucht ein eigenes keyring-Token, ausgestellt im Reiter **API tokens** ihres Kontakts. Das Token wird einmal angezeigt, beim Ausstellen; ein verlorenes Token wird ersetzt, nie wiederhergestellt. Übergeben Sie es auf einem Weg, der es nicht aufbewahrt.
+Legen Sie unter **Administer → Keyring → Permission profiles** ein Berechtigungsprofil mit den Berechtigungen unter [Token-Scope](reference.md#token-scope) an, oder wählen Sie diese als Administrator beim Ausstellen einzeln aus.
 
-Der Scope des Tokens braucht die Berechtigungen unter [Token-Scope](reference.md#token-scope). Zusätzlich braucht der Kontakt über seine Rolle die Berechtigung **authenticate with api key**, weil das Add-in keinen Site-Key sendet.
+Jede Person, die das Add-in nutzt, braucht ein eigenes keyring-Token. In Standalone stellen Benutzer eigene Tokens unter **My Account → API tokens** aus; Administratoren verwalten die Tokens anderer Benutzer über **User Accounts** (Zeilenmenü **☰ ▾ → API tokens**). Bei einer CMS-Integration werden Tokens im Reiter **API tokens** des Kontakts ausgestellt. Das Token wird einmal angezeigt, beim Ausstellen; ein verlorenes Token wird ersetzt, nie wiederhergestellt. Übergeben Sie es auf einem Weg, der es nicht aufbewahrt.
+
+Zusätzlich braucht der Kontakt über seine Rolle die Berechtigung **authenticate with api key**, weil das Add-in keinen Site-Key sendet.
 
 Ein Token gehört zu genau einer Person: Alles, was das Add-in tut, wird als Handlung dieses Kontakts erfasst, und das Token lässt sich einzeln widerrufen.
 

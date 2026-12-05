@@ -16,9 +16,11 @@ order: 10
 
 ## A token for each user
 
-Every person who uses the add-in needs their own keyring token, issued on their contact's **API tokens** tab. The token is shown once, when it is issued; a lost token is replaced, never recovered. Hand it over on a channel that does not keep it.
+Create a permission profile under **Administer → Keyring → Permission profiles** with the permissions listed under [Token scope](reference.md#token-scope), or assign those permissions individually when issuing a token as an administrator.
 
-The token's scope needs the permissions listed under [Token scope](reference.md#token-scope). The contact also needs the permission **authenticate with api key** through their role, on top of the token's own scope, because the add-in sends no site key.
+Every person who uses the add-in needs their own keyring token. In Standalone, users issue their own under **My Account → API tokens**, and administrators can manage another user's tokens from **User Accounts** (row menu **☰ ▾ → API tokens**). On a CMS site, tokens are issued on the contact's **API tokens** tab. The token is shown once, when it is issued; a lost token is replaced, never recovered. Hand it over on a channel that does not keep it.
+
+The contact also needs the permission **authenticate with api key** through their role, on top of the token's own scope, because the add-in sends no site key.
 
 A token belongs to one person: everything the add-in does is recorded as done by that contact, and the token can be revoked on its own.
 
