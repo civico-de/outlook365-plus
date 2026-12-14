@@ -5,6 +5,8 @@ release of this fork.
 
 ## [Unreleased]
 
+## [4.1.1] - 2026-12-14
+
 ### Added
 
 - The setup manual covers sites behind a VPN, switching from the original extension and moving
@@ -193,7 +195,8 @@ release of this fork.
   recipients as targets.
 - Two data processors that back the add-in's contact and group lists.
 
-[Unreleased]: https://github.com/civico-de/outlook365-plus/compare/v4.1.0...HEAD
+[Unreleased]: https://github.com/civico-de/outlook365-plus/compare/v4.1.1...HEAD
+[4.1.1]: https://github.com/civico-de/outlook365-plus/compare/v4.1.0...v4.1.1
 [4.1.0]: https://github.com/civico-de/outlook365-plus/compare/v4.0.0...v4.1.0
 [4.0.0]: https://github.com/civico-de/outlook365-plus/compare/v3.1.2...v4.0.0
 [3.1.2]: https://github.com/civico-de/outlook365-plus/compare/v3.1.1...v3.1.2
