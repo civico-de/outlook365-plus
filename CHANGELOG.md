@@ -5,6 +5,8 @@ release of this fork.
 
 ## [Unreleased]
 
+## [4.1.2] - 2026-12-14
+
 ### Changed
 
 - The handbook links the CiviCRM screens it names, such as the manifest download and the permission profiles, so readers open them in one click (needs Handbook 1.1.0).
@@ -199,7 +201,8 @@ release of this fork.
   recipients as targets.
 - Two data processors that back the add-in's contact and group lists.
 
-[Unreleased]: https://github.com/civico-de/outlook365-plus/compare/v4.1.1...HEAD
+[Unreleased]: https://github.com/civico-de/outlook365-plus/compare/v4.1.2...HEAD
+[4.1.2]: https://github.com/civico-de/outlook365-plus/compare/v4.1.1...v4.1.2
 [4.1.1]: https://github.com/civico-de/outlook365-plus/compare/v4.1.0...v4.1.1
 [4.1.0]: https://github.com/civico-de/outlook365-plus/compare/v4.0.0...v4.1.0
 [4.0.0]: https://github.com/civico-de/outlook365-plus/compare/v3.1.2...v4.0.0
