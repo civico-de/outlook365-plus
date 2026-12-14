@@ -16,9 +16,9 @@ order: 10
 
 ## A token for each user
 
-Enabling this extension creates the **Outlook 365** permission profile in Keyring with the permissions listed under [Token scope](reference.md#token-scope). You can review or adjust it under **Administer → Keyring → Permission profiles**.
+Enabling this extension creates the **Outlook 365** permission profile in Keyring with the permissions listed under [Token scope](reference.md#token-scope). You can review or adjust it under **[Administer → Keyring → Permission profiles](civicrm:civicrm/admin/keyring/profiles)**.
 
-Every person who uses the add-in needs their own keyring token issued with that profile. In Standalone, users issue their own under **My Account → API tokens**, and administrators can manage another user's tokens from **User Accounts** (row menu **☰ ▾ → API tokens**). On a CMS site, tokens are issued on the contact's **API tokens** tab. The token is shown once, when it is issued; a lost token is replaced, never recovered. Hand it over on a channel that does not keep it.
+Every person who uses the add-in needs their own keyring token issued with that profile. In Standalone, users issue their own under **[My Account → API tokens](civicrm:civicrm/my-account/api-tokens)**, and administrators can manage another user's tokens from **User Accounts** (row menu **☰ ▾ → API tokens**). On a CMS site, tokens are issued on the contact's **API tokens** tab. The token is shown once, when it is issued; a lost token is replaced, never recovered. Hand it over on a channel that does not keep it.
 
 The contact also needs the permission **authenticate with api key** through their role, on top of the token's own scope, because the add-in sends no site key.
 
@@ -26,7 +26,7 @@ A token belongs to one person: everything the add-in does is recorded as done by
 
 ## The manifest
 
-In CiviCRM, open **Administer → Download Outlook 365 Manifest.xml** and save the file `manifest.xml`. It installs the add-in in Outlook. The add-in carries the name of your organisation's own contact in CiviCRM, and the manifest points Outlook at your site's URL, so download it from the site the add-in should talk to.
+In CiviCRM, open **[Administer → Download Outlook 365 Manifest.xml](civicrm:civicrm/outlook365/manifest.xml)** and save the file `manifest.xml`. It installs the add-in in Outlook. The add-in carries the name of your organisation's own contact in CiviCRM, and the manifest points Outlook at your site's URL, so download it from the site the add-in should talk to.
 
 ## Deploy the add-in
 
