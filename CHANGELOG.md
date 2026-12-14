@@ -5,6 +5,11 @@ release of this fork.
 
 ## [Unreleased]
 
+### Added
+
+- The setup manual covers sites behind a VPN, switching from the original extension and moving
+  the site to a new address.
+
 ## [4.1.0] - 2026-12-05
 
 ### Added

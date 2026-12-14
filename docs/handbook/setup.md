@@ -57,4 +57,14 @@ Each user configures the add-in once:
 
 The site URL is the base address of the site, for example `https://crm.example.org`, not a page below it. It must be the same site that serves the add-in's panes: the token travels in a request header, and a call to another site would need a cross-origin preflight that CiviCRM does not answer.
 
+Outlook calls the site from the user's device. If the site is reachable only through a VPN or another private network, the add-in works only while that device is connected to it; otherwise its pane stays empty or shows an error.
+
 To change the URL later, open **Settings** again. Leaving the token field empty keeps the stored token as long as the site URL stays the same.
+
+## Switching from the original extension or moving the site
+
+The add-in keeps the site URL and the token it was set up with. Two changes need a new setup.
+
+**From the original extension (version 2.x).** The API key and the site key are no longer used, and the site URL is now the base address of the site instead of its AJAX endpoint. Download the manifest again and deploy it as described under [Deploy the add-in](#deploy-the-add-in), because version 3.0 changed it. Then every user issues a keyring token as described under [A token for each user](#a-token-for-each-user) and enters the base address and the token under **Settings**.
+
+**The site moves to a new address.** The manifest points Outlook at the old address. Remove the add-in, download the manifest from the new site and deploy it again. Then every user enters the new address under **Settings**; changing the site URL asks for a new token, issued on the new site.

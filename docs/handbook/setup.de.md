@@ -57,4 +57,14 @@ Jeder Benutzer richtet das Add-in einmal ein:
 
 Die Website-URL ist die Basisadresse der Website, zum Beispiel `https://crm.example.org`, keine Seite darunter. Es muss dieselbe Website sein, die die Bereiche des Add-ins ausliefert: Das Token steht in einem Request-Header, und ein Aufruf an eine andere Website bräuchte eine Cross-Origin-Vorabanfrage, die CiviCRM nicht beantwortet.
 
+Outlook ruft die Website vom Gerät des Benutzers aus auf. Ist die Website nur über ein VPN oder ein anderes privates Netz erreichbar, funktioniert das Add-in nur, solange das Gerät damit verbunden ist; sonst bleibt sein Bereich leer oder zeigt einen Fehler.
+
 Um die URL später zu ändern, öffnen Sie wieder **Settings**. Bleibt das Token-Feld leer, behält das Add-in das gespeicherte Token, solange die Website-URL gleich bleibt.
+
+## Umstieg von der Original-Extension oder Umzug der Website
+
+Das Add-in behält die Website-URL und das Token, mit denen es eingerichtet wurde. Zwei Änderungen verlangen eine neue Einrichtung.
+
+**Von der Original-Extension (Version 2.x).** API-Schlüssel und Site-Key werden nicht mehr verwendet, und die Website-URL ist jetzt die Basisadresse der Website statt ihres AJAX-Endpunkts. Laden Sie das Manifest neu herunter und stellen Sie es wie unter [Das Add-in einrichten](#das-add-in-einrichten) beschrieben bereit, denn Version 3.0 hat es geändert. Danach stellt jeder Benutzer ein keyring-Token aus, wie unter [Ein Token für jeden Benutzer](#ein-token-für-jeden-benutzer) beschrieben, und trägt Basisadresse und Token unter **Settings** ein.
+
+**Die Website zieht auf eine neue Adresse um.** Das Manifest verweist Outlook auf die alte Adresse. Entfernen Sie das Add-in, laden Sie das Manifest von der neuen Website herunter und stellen Sie es erneut bereit. Danach trägt jeder Benutzer unter **Settings** die neue Adresse ein; eine geänderte Website-URL verlangt ein neues Token, ausgestellt auf der neuen Website.
