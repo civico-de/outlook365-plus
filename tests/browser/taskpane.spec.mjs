@@ -66,6 +66,21 @@ test("lists contacts, finds one by name and adds it as a recipient", async ({ pa
   h.assertNetwork(log, minted.token, key);
 });
 
+test("a failed recipient lookup shows an error and adds nobody", async ({ page }) => {
+  const log = await h.openPane(page, "taskpane.html", {
+    item: { ...compose, recipientsFail: true },
+    roaming: configured(),
+  });
+  await page
+    .locator("#contacts .ms-Persona")
+    .first()
+    .getByRole("button", { name: "To", exact: true })
+    .click();
+  await expect(page.locator("#civicrm-error")).toBeVisible();
+  expect((await h.officeState(page)).recipients.to).toEqual([]);
+  h.assertNetwork(log, minted.token, key);
+});
+
 test("a search sent before the first list arrives shows only its own results", async ({ page }) => {
   let release;
   const held = new Promise((resolve) => {
@@ -123,7 +138,7 @@ test("an unconfigured pane opens settings and stores URL and token", async ({ pa
   await expect(dialog.locator("#civicrm-url")).toHaveValue(h.BASE_URL);
   await expect(dialog.locator("#settings-done")).toBeDisabled();
   await dialog.locator("#civicrm-token").fill(minted.token);
-  await dialog.locator("#civicrm-token").dispatchEvent("change");
+  await expect(dialog.locator("#settings-done")).toBeEnabled();
   await dialog.locator("#settings-done").click();
 
   await expect(page.locator("#office-dialog")).toHaveCount(0);

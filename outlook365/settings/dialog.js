@@ -31,8 +31,7 @@
       $('#civicrm-url').attr("placeholder", UIText.SettingsScreen.URL_Placeholder);
 
 
-      $('#civicrm-url').change(change);
-      $('#civicrm-token').change(change);
+      $('#civicrm-url, #civicrm-token').on('input change', change);
 
       // Check if warning should be displayed.
       var config = JSON.parse(getParameterByName('config'));

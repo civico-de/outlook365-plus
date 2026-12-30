@@ -509,7 +509,7 @@
       // callback function that doesn't take any parameters.
       recipients.getAsync(function (asyncResult) {
         if (asyncResult.status == Office.AsyncResultStatus.Failed) {
-          write(asyncResult.error.message);
+          showError();
         } else {
           // Async call to get to-recipients of the item completed.
           // Display the email addresses of the to-recipients.

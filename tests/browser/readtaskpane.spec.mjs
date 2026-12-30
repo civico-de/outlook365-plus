@@ -31,7 +31,6 @@ const message = (n, extra = {}) => ({
   from: known,
   to: [newcomer(n)],
   cc: [],
-  bcc: [],
   subject: `Example subject ${run} ${n}`,
   body: "<p>Example body</p>",
   dateTimeCreated: "2026-01-02T03:04:05Z",
@@ -192,9 +191,10 @@ test("adds the selected contacts to a new group", async ({ page }) => {
 
 test("a scope without edit groups shows an error instead of a silent success", async ({ page }) => {
   const groupTitle = `Example refused group ${run}`;
-  const log = await open(page, message(7));
+  const log = await open(page, message(7, { from: newcomer(7), to: [known] }));
   await addToNewGroup(page, groupTitle);
   await expect(page.locator(".ms-Dialog")).toBeVisible();
+  expect(contactsWithEmail(newcomer(7).emailAddress)).toEqual([]);
   expect(h.sql(`SELECT COUNT(*) FROM civicrm_group WHERE title = '${groupTitle}'`)).toBe("0");
   h.assertNetwork(log, minted.token, key);
 });

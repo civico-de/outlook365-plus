@@ -54,7 +54,12 @@ export function officeStub(fixture) {
 
     const recipients = (kind) =>
       strict(kind, {
-        getAsync: (cb) => cb(done([...state.recipients[kind]])),
+        getAsync: (cb) =>
+          cb(
+            fixture.item.recipientsFail
+              ? { status: "failed", error: { message: "internal error" } }
+              : done([...state.recipients[kind]]),
+          ),
         addAsync: (list, cb) => {
           state.recipients[kind].push(...list);
           cb(done());

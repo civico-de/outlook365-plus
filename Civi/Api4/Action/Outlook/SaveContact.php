@@ -39,7 +39,7 @@ class SaveContact extends AbstractAction {
         $result = Email::get()
             ->setSelect([
                 'contact_id',
-                'contact.display_name',
+                'contact_id.display_name',
                 'email',
             ])
             ->addWhere('email', '=', trim($this->email))

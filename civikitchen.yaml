@@ -20,13 +20,9 @@ policy:
       - api4-self-entity
     reason: Its only input here is upstream's minified URI.js bundle, where a CamelCase literal is not an entity name
 
-  # Every PHP file in this repository is upstream's; the fork's delta is
-  # JavaScript. Inventing PHPUnit tests over upstream boilerplate would
-  # manufacture a coverage number that says nothing. tests/e2e is the suite
-  # that asserts what this fork changed, and CI runs it.
   tests:
     mode: optional
-    reason: The fork owns no PHP; its delta is JavaScript and is covered by tests/e2e
+    reason: The fork's PHP field selection is covered by tests/e2e/20-install.sh
 
   # The add-in is loaded by Outlook from URLs CiviCRM serves out of this
   # directory, so these files have to exist as files. They arrive with
@@ -49,7 +45,7 @@ policy:
     - path: CRM
       reason: Unmodified upstream outlook365 2.2.7
     - path: Civi
-      reason: Unmodified upstream outlook365 2.2.7
+      reason: Upstream outlook365 2.2.7 with one corrected APIv4 field in SaveContact
     - path: mixin
       reason: Unmodified upstream outlook365 2.2.7 (civix-generated mixin library)
     - path: outlook365.php

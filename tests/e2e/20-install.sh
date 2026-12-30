@@ -27,7 +27,15 @@ check "info.xml no longer requires com.cividesk.apikey" \
   "$(grep -q 'com.cividesk.apikey' "$(dirname "$0")/../../info.xml" && echo 1 || echo 0)"
 
 # The permission the anonymous task pane needs; seed.php grants it.
-seed_subject >/dev/null
+subject="$(seed_subject)"
+check "the existing contact lookup includes the linked display name" \
+  "$(cv ev '
+    $action = new \Civi\Api4\Action\Outlook\SaveContact("Outlook", "saveContact");
+    $action->set("email", "outlook365-e2e@example.org");
+    $result = new \Civi\Api4\Generic\Result();
+    $action->_run($result);
+    echo !empty($result[0]["contact_id.display_name"]) ? $result[0]["contact_id"] : 0;
+  ' | grep -Fxq "$subject" && echo 0 || echo 1)"
 
 for page in taskpane.html readtaskpane.html; do
   code="$(hit "page_$page" "$BASE_URL/civicrm/outlook365/$page")"

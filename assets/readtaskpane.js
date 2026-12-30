@@ -292,12 +292,17 @@
             groupId = groupResult && groupResult["id"]
           }
 
+          if (!groupId) {
+            confirmDialog.close();
+            return;
+          }
+
           // The first failure has shown the error dialog; stop there.
           for (var key in toSave) {
             let contactId = toSave[key][2] === true
               ? await saveContactToCRM({"name": toSave[key][0], "email": toSave[key][1]})
               : toSave[key][3];
-            if (!groupId || !contactId || !(await saveContactGroup(contactId, groupId))) {
+            if (!contactId || !(await saveContactGroup(contactId, groupId))) {
               confirmDialog.close();
               return;
             }
@@ -405,7 +410,9 @@
 
       // Sender, then To, Cc and Bcc. A lookup that failed has shown the error
       // dialog; listing its address as unknown would invite a duplicate.
-      let addresses = [requiredAttendees.from].concat(requiredAttendees.to, requiredAttendees.cc, requiredAttendees.bcc);
+      let addresses = [requiredAttendees.from]
+        .concat(requiredAttendees.to, requiredAttendees.cc, requiredAttendees.bcc)
+        .filter(Boolean);
       for (const val of addresses) {
         let res = await checkContact(val)
         if (drawing !== listDrawing) {
