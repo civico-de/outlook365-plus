@@ -5,6 +5,15 @@ release of this fork.
 
 ## [Unreleased]
 
+## [4.1.3] - 2026-12-30
+
+### Fixed
+
+- The read pane loads contacts even when Outlook omits the Bcc list. Failed recipient lookups now show an error.
+- A failed group creation stops the operation before any new contacts are created.
+- The settings dialog updates the Save button as you type or paste.
+- Existing contact lookups include the display name.
+
 ## [4.1.2] - 2026-12-14
 
 ### Changed
@@ -201,7 +210,8 @@ release of this fork.
   recipients as targets.
 - Two data processors that back the add-in's contact and group lists.
 
-[Unreleased]: https://github.com/civico-de/outlook365-plus/compare/v4.1.2...HEAD
+[Unreleased]: https://github.com/civico-de/outlook365-plus/compare/v4.1.3...HEAD
+[4.1.3]: https://github.com/civico-de/outlook365-plus/compare/v4.1.2...v4.1.3
 [4.1.2]: https://github.com/civico-de/outlook365-plus/compare/v4.1.1...v4.1.2
 [4.1.1]: https://github.com/civico-de/outlook365-plus/compare/v4.1.0...v4.1.1
 [4.1.0]: https://github.com/civico-de/outlook365-plus/compare/v4.0.0...v4.1.0
